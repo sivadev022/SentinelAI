@@ -1,0 +1,7 @@
+Module: Deepfake video
+Status: functional testing only; no quantitative classification metric was fabricated.
+Case: Repository video fixture in offline mode
+Expected: HTTP 200 with a valid frame-sampled assessment and bounded score if cached third-party weights are available; otherwise clear HTTP 503
+Outcome: PASS (HTTP 200)
+Observed: module=deepfake_video_analysis; assessment=LIKELY_AUTHENTIC; average_fake_score=9.14; frames_analysed=4
+Verification: Expected response fields and values were verified.

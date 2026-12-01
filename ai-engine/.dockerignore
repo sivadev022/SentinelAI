@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+**/__pycache__/
+tests/
+deepfake/*.mp4
+deepfake/*.jpeg
+*.pyc

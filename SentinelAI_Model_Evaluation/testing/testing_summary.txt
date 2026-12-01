@@ -1,0 +1,1 @@
+Functional test outcome counts: PASS=9, PASS_EXPECTED_VALIDATION=1

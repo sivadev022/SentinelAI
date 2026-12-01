@@ -1,0 +1,102 @@
+[
+  {
+    "expected": "HTTP 200 with a bounded text_analysis score and thresholded SPAM/HAM classification",
+    "http_status": 200,
+    "module": "Text/SMS",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=text_analysis; classification=HAM; risk_score=50; spam_probability=0.5006; decision_threshold=0.62",
+    "test_case": "OTP/urgency text request",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200 with SUSPICIOUS url_analysis and bounded score/probability",
+    "http_status": 200,
+    "module": "URL phishing",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=url_analysis; classification=SUSPICIOUS; risk_score=100; phishing_probability=0.9992; decision_threshold=0.79",
+    "test_case": "Lexically suspicious URL",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200 with text_analysis and url_analysis coverage; combiner score follows documented maximum/boost rule",
+    "http_status": 200,
+    "module": "Multimodal",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=multimodal_analysis; coverage=['text_analysis', 'url_analysis']; combined_risk_score=100; expected_combiner_score=100; unavailable_modalities=[]",
+    "test_case": "Text and URL combined",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200; LOW_SIGNAL, zero score, and no indicators",
+    "http_status": 200,
+    "module": "Account behavior",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=behavior_analysis; classification=LOW_SIGNAL; risk_score=0; indicators=[]",
+    "test_case": "Low-signal rules",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200; SUSPICIOUS, score capped at 100, and failed-login/impossible-travel indicators",
+    "http_status": 200,
+    "module": "Account behavior",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=behavior_analysis; classification=SUSPICIOUS; risk_score=100; required_indicators_present=True",
+    "test_case": "High-risk rules",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200 with Tesseract OCR text containing URGENT and OTP plus bounded text-model score",
+    "http_status": 200,
+    "module": "Image OCR + text",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=image_analysis; ocr_engine=Tesseract OCR; contains_urgent_and_otp=True; classification=HAM; risk_score=54",
+    "test_case": "OCR-readable screenshot",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 422 with 'No clear speech was detected' when local Whisper is available; otherwise clear HTTP 503",
+    "http_status": 422,
+    "module": "Audio transcription + text/rules",
+    "note": "",
+    "outcome": "PASS_EXPECTED_VALIDATION",
+    "response_summary": "detail=No clear speech was detected in the audio.",
+    "test_case": "Valid silent WAV with offline-only model loading",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200 with visual_text-only coverage, OCR text containing URGENT and OTP, and bounded score",
+    "http_status": 200,
+    "module": "Video OCR + optional audio",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=video_analysis; coverage=['visual_text']; sampled_frame_count=1; contains_urgent_and_otp=True; risk_score=54; unavailable_modalities=[]",
+    "test_case": "Generated one-second OCR-readable video without audio",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200 with a valid deepfake assessment and bounded output scores if cached third-party weights are available; otherwise clear HTTP 503",
+    "http_status": 200,
+    "module": "Deepfake image",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=deepfake_image_analysis; assessment=LIKELY_AUTHENTIC; confidence=74.05; fake_score=25.95; real_score=74.05",
+    "test_case": "Repository face-image fixture in offline mode",
+    "verification": "Expected response fields and values were verified."
+  },
+  {
+    "expected": "HTTP 200 with a valid frame-sampled assessment and bounded score if cached third-party weights are available; otherwise clear HTTP 503",
+    "http_status": 200,
+    "module": "Deepfake video",
+    "note": "",
+    "outcome": "PASS",
+    "response_summary": "module=deepfake_video_analysis; assessment=LIKELY_AUTHENTIC; average_fake_score=9.14; frames_analysed=4",
+    "test_case": "Repository video fixture in offline mode",
+    "verification": "Expected response fields and values were verified."
+  }
+]

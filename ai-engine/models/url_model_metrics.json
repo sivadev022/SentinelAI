@@ -1,0 +1,66 @@
+{
+  "class_counts_after_conflict_removal": {
+    "legitimate": 134834,
+    "phishing": 42802
+  },
+  "cv_pr_auc": {
+    "Extra Trees": 0.9977091166611908,
+    "Logistic Regression": 0.9977473002223703,
+    "Random Forest": 0.9983232973674366
+  },
+  "dataset": "Separate PhishTank phishing and UCI PhiUSIIL legitimate URL sources",
+  "dataset_sources": {
+    "legitimate": "datasets/legitimate_urls.csv (label 0; UCI PhiUSIIL)",
+    "phishing": "datasets/phishing_urls.csv (label 1; PhishTank)"
+  },
+  "evaluation_notice": "Held-out results are dataset-specific and are not a guarantee that a URL is safe or malicious.",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "dot_count",
+    "hyphen_count",
+    "at_count",
+    "query_mark_count",
+    "equals_count",
+    "percent_count",
+    "host_digit_count",
+    "non_https",
+    "ipv4_host",
+    "punycode_host",
+    "suspicious_word_count",
+    "host_label_count",
+    "double_slash_in_path",
+    "explicit_port",
+    "has_query",
+    "has_fragment"
+  ],
+  "feature_set": "19 lexical URL-only features; no network requests or webpage features at inference",
+  "random_state": 42,
+  "selected_model": "Random Forest",
+  "selection_metric": "3-fold hostname-grouped training PR-AUC",
+  "split_counts": {
+    "test": 35528,
+    "test_hostnames": 30240,
+    "train": 106581,
+    "train_hostnames": 90740,
+    "validation": 35527,
+    "validation_hostnames": 30246
+  },
+  "split_strategy": "StratifiedGroupKFold grouped by normalised hostname; no hostname overlaps across train/validation/test",
+  "task": "URL phishing classification",
+  "test_metrics": {
+    "accuracy": 0.9980297230353524,
+    "f1": 0.9958973156722541,
+    "pr_auc": 0.9986154433834069,
+    "precision": 0.9994118339018939,
+    "recall": 0.9924074290386637,
+    "roc_auc": 0.9990749291812906
+  },
+  "threshold": 0.79,
+  "training_status": "validated_labelled_sources",
+  "unique_hostnames_after_conflict_removal": {
+    "legitimate": 134834,
+    "phishing": 16392
+  }
+}

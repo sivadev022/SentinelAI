@@ -1,0 +1,65 @@
+{
+  "artifact": "ai-engine/models/text_model.joblib",
+  "class_distribution_test": {
+    "ham": 904,
+    "spam": 128
+  },
+  "class_distribution_total": {
+    "ham": 4516,
+    "spam": 642
+  },
+  "classes": 2,
+  "dataset": "UCI SMS Spam Collection (local SMSSpamCollection file)",
+  "dataset_rows_after_empty_and_exact_duplicate_removal": 5158,
+  "inference": {
+    "heldout_batch_prediction_seconds": 0.05424704100005329,
+    "heldout_batch_samples": 1032,
+    "memory_usage": "N/A \u2013 no stable cross-platform profiler was added to the evaluation environment.",
+    "scope": "Estimator predict_proba only; text TF-IDF transformation is included by the pipeline.",
+    "single_sample_benchmark": {
+      "mean_ms": 2.8786739899260283,
+      "median_ms": 2.867895500457962,
+      "throughput_samples_per_second": 347.38216397532966,
+      "timed_samples": 200
+    }
+  },
+  "metrics": {
+    "accuracy": 0.9854651162790697,
+    "confusion_matrix": {
+      "false_negative": 11,
+      "false_positive": 4,
+      "true_negative": 900,
+      "true_positive": 117
+    },
+    "f1_score": 0.9397590361445783,
+    "false_negative_rate": 0.0859375,
+    "false_positive_rate": 0.004424778761061947,
+    "macro_f1": 0.9657472866673305,
+    "macro_precision": 0.977433752755577,
+    "macro_recall": 0.954818860619469,
+    "pr_auc": 0.9778084153839718,
+    "precision": 0.9669421487603306,
+    "recall": 0.9140625,
+    "roc_auc": 0.9949011338495576,
+    "weighted_f1": 0.9852888393859891,
+    "weighted_precision": 0.985322788317894,
+    "weighted_recall": 0.9854651162790697
+  },
+  "model": "Calibrated Linear SVM",
+  "model_size_bytes": 937082,
+  "model_size_mb": 0.8936710357666016,
+  "module": "Text/SMS spam classifier",
+  "reproducibility": {
+    "leakage_check": "Exact duplicate messages are removed before the split. The project does not group near-duplicate messages, so semantic/near-duplicate leakage cannot be excluded from the source corpus.",
+    "stored_artifact_metrics_match_recomputed_holdout": true
+  },
+  "split": {
+    "random_state": 42,
+    "strategy": "Stratified random split",
+    "test_fraction": 0.2,
+    "test_samples": 1032,
+    "train_validation_fraction": 0.8
+  },
+  "status": "QUANTITATIVELY_EVALUATED",
+  "threshold": 0.62
+}

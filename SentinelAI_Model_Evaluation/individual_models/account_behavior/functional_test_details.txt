@@ -1,0 +1,12 @@
+Module: Account behavior
+Status: functional testing only; no quantitative classification metric was fabricated.
+Case: Low-signal rules
+Expected: HTTP 200; LOW_SIGNAL, zero score, and no indicators
+Outcome: PASS (HTTP 200)
+Observed: module=behavior_analysis; classification=LOW_SIGNAL; risk_score=0; indicators=[]
+Verification: Expected response fields and values were verified.
+Case: High-risk rules
+Expected: HTTP 200; SUSPICIOUS, score capped at 100, and failed-login/impossible-travel indicators
+Outcome: PASS (HTTP 200)
+Observed: module=behavior_analysis; classification=SUSPICIOUS; risk_score=100; required_indicators_present=True
+Verification: Expected response fields and values were verified.

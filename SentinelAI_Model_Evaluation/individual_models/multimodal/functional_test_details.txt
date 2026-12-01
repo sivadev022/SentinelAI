@@ -1,0 +1,7 @@
+Module: Multimodal
+Status: functional testing only; no quantitative classification metric was fabricated.
+Case: Text and URL combined
+Expected: HTTP 200 with text_analysis and url_analysis coverage; combiner score follows documented maximum/boost rule
+Outcome: PASS (HTTP 200)
+Observed: module=multimodal_analysis; coverage=['text_analysis', 'url_analysis']; combined_risk_score=100; expected_combiner_score=100; unavailable_modalities=[]
+Verification: Expected response fields and values were verified.

@@ -1,0 +1,7 @@
+Module: Image OCR + text
+Status: functional testing only; no quantitative classification metric was fabricated.
+Case: OCR-readable screenshot
+Expected: HTTP 200 with Tesseract OCR text containing URGENT and OTP plus bounded text-model score
+Outcome: PASS (HTTP 200)
+Observed: module=image_analysis; ocr_engine=Tesseract OCR; contains_urgent_and_otp=True; classification=HAM; risk_score=54
+Verification: Expected response fields and values were verified.

@@ -1,0 +1,22 @@
+SentinelAI model evaluation completed.
+
+Models discovered:
+- Text/SMS TF-IDF + calibrated linear SVM (production artifact)
+- URL lexical features + calibrated random forest (production artifact)
+- Optional deepfake face-image classifier (third-party weights not checked in)
+- Image/audio/video modules that reuse models and OCR/STT/rules
+- Rule-based behavior and heuristic multimodal combiner
+
+Successfully quantitatively evaluated:
+- Text/SMS: F1=0.9398, PR-AUC=0.9778
+- URL phishing: F1=0.9959, PR-AUC=0.9986
+
+Functional-only routes passing:
+- Text/SMS, URL phishing, Multimodal, Account behavior, Account behavior, Image OCR + text, Audio transcription + text/rules, Video OCR + optional audio, Deepfake image, Deepfake video
+Optional resources unavailable during this run:
+- None
+
+Best quantitative result (task-specific held-out F1): URL phishing classifier.
+Results folder: SentinelAI_Model_Evaluation
+Rerun command:
+./ai-engine/venv/bin/python SentinelAI_Model_Evaluation/scripts/evaluate_all_models.py

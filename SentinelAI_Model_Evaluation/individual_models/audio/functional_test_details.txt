@@ -1,0 +1,7 @@
+Module: Audio transcription + text/rules
+Status: functional testing only; no quantitative classification metric was fabricated.
+Case: Valid silent WAV with offline-only model loading
+Expected: HTTP 422 with 'No clear speech was detected' when local Whisper is available; otherwise clear HTTP 503
+Outcome: PASS_EXPECTED_VALIDATION (HTTP 422)
+Observed: detail=No clear speech was detected in the audio.
+Verification: Expected response fields and values were verified.

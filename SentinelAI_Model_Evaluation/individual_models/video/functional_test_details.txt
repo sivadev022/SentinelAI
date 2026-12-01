@@ -1,0 +1,7 @@
+Module: Video OCR + optional audio
+Status: functional testing only; no quantitative classification metric was fabricated.
+Case: Generated one-second OCR-readable video without audio
+Expected: HTTP 200 with visual_text-only coverage, OCR text containing URGENT and OTP, and bounded score
+Outcome: PASS (HTTP 200)
+Observed: module=video_analysis; coverage=['visual_text']; sampled_frame_count=1; contains_urgent_and_otp=True; risk_score=54; unavailable_modalities=[]
+Verification: Expected response fields and values were verified.

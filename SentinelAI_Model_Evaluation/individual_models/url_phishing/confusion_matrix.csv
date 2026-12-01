@@ -1,0 +1,3 @@
+actual_class,predicted_legitimate,predicted_phishing
+Legitimate,26962,5
+Phishing,65,8496

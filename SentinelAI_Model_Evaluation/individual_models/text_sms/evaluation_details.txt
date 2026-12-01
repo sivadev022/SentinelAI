@@ -1,0 +1,7 @@
+Model: Calibrated Linear SVM
+Dataset: UCI SMS Spam Collection (local SMSSpamCollection file)
+Records after cleanup: 5158; held-out test records: 1032.
+Decision threshold: 0.6200.
+The deterministic 80/20 split (random_state=42) was reconstructed from the local source file.
+Stored artifact metrics reproduce: True.
+Exact duplicate messages are removed before the split. The project does not group near-duplicate messages, so semantic/near-duplicate leakage cannot be excluded from the source corpus.

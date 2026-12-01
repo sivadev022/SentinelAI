@@ -1,0 +1,69 @@
+{
+  "artifact": "ai-engine/models/url_model.joblib",
+  "class_distribution_test": {
+    "legitimate": 26967,
+    "phishing": 8561
+  },
+  "class_distribution_total": {
+    "legitimate": 134834,
+    "phishing": 42802
+  },
+  "classes": 2,
+  "dataset": "Separate PhishTank phishing and UCI PhiUSIIL legitimate URL sources",
+  "dataset_rows_after_conflict_removal": 177636,
+  "features": "19 lexical URL-only features; no network requests or webpage features at inference",
+  "inference": {
+    "heldout_batch_prediction_seconds": 1.8261242499975197,
+    "heldout_batch_samples": 35528,
+    "memory_usage": "N/A \u2013 no stable cross-platform profiler was added to the evaluation environment.",
+    "scope": "Calibrated estimator predict_proba only; 19 lexical feature extraction is not included in the single-sample timer.",
+    "single_sample_benchmark": {
+      "mean_ms": 36.260572069968475,
+      "median_ms": 36.358687500978704,
+      "throughput_samples_per_second": 27.57816390955989,
+      "timed_samples": 200
+    }
+  },
+  "metrics": {
+    "accuracy": 0.9980297230353524,
+    "confusion_matrix": {
+      "false_negative": 65,
+      "false_positive": 5,
+      "true_negative": 26962,
+      "true_positive": 8496
+    },
+    "f1_score": 0.9958973156722541,
+    "false_negative_rate": 0.0075925709613362926,
+    "false_positive_rate": 0.000185411799606927,
+    "macro_f1": 0.9973004376635153,
+    "macro_precision": 0.9985034157484458,
+    "macro_recall": 0.9961110086195284,
+    "pr_auc": 0.9986154433834069,
+    "precision": 0.9994118339018939,
+    "recall": 0.9924074290386637,
+    "roc_auc": 0.9990749291812906,
+    "weighted_f1": 0.9980273534305485,
+    "weighted_precision": 0.9980327913245444,
+    "weighted_recall": 0.9980297230353524
+  },
+  "model": "Random Forest",
+  "model_size_bytes": 28235271,
+  "model_size_mb": 26.927252769470215,
+  "module": "URL phishing classifier",
+  "reproducibility": {
+    "leakage_check": "The split is grouped by normalised hostname. The evaluation verified zero hostname overlap between train/validation and test; the loader removes cross-label URLs and hostnames before splitting.",
+    "stored_artifact_metrics_match_recomputed_holdout": true
+  },
+  "split": {
+    "hostname_overlap_train_validation_vs_test": 0,
+    "random_state": 42,
+    "strategy": "StratifiedGroupKFold grouped by normalised hostname; no hostname overlaps across train/validation/test",
+    "test_samples": 35528
+  },
+  "status": "QUANTITATIVELY_EVALUATED",
+  "threshold": 0.79,
+  "unique_hostnames_total": {
+    "legitimate": 134834,
+    "phishing": 16392
+  }
+}

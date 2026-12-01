@@ -1,0 +1,8 @@
+Model: Random Forest
+Dataset: Separate PhishTank phishing and UCI PhiUSIIL legitimate URL sources
+Records after conflict removal: 177636; hostname-disjoint held-out test records: 35528.
+Decision threshold: 0.7900.
+The deterministic StratifiedGroupKFold split (random_state=42) was reconstructed from the locally stored labelled sources.
+Train/validation-to-test hostname overlap: 0.
+Stored artifact metrics reproduce: True.
+The split is grouped by normalised hostname. The evaluation verified zero hostname overlap between train/validation and test; the loader removes cross-label URLs and hostnames before splitting.
