@@ -1,3 +1,287 @@
+# SentinelAI 🛡️
+
+**An AI-powered security platform for analyzing phishing URLs, suspicious text messages, manipulated media, and potentially anomalous video content.**
+
+SentinelAI is a full-stack application combining a React frontend, Java Spring Boot backend, and Python FastAPI AI engine to provide security analysis through multiple detection pipelines.
+
+## 🚀 Features
+
+- **URL & Phishing Detection** — Analyze URLs and suspicious link patterns to identify potentially malicious or phishing websites.
+- **Text & SMS Analysis** — Classify suspicious messages and identify potential spam, scams, or social-engineering content.
+- **Deepfake Detection** — Analyze uploaded images for signs of manipulated or synthetic media.
+- **Video Analysis** — Process video content through detection pipelines to identify suspicious media characteristics.
+- **Analysis History** — Backend support for storing and retrieving analysis records.
+- **Authentication** — User registration and login functionality.
+- **Model Evaluation** — Evaluation reports, metrics, comparison results, and testing artifacts are included.
+- **Containerized Architecture** — Docker and Docker Compose configurations for running services.
+
+## 🏗️ Architecture
+
+```text
+┌────────────────────────────┐
+│     React + Vite UI       │
+│         Frontend          │
+└─────────────┬──────────────┘
+              │
+              ▼
+┌────────────────────────────┐
+│    Java Spring Boot       │
+│       Main Backend        │
+│                           │
+│ Authentication            │
+│ API Validation            │
+│ Request Routing            │
+│ Analysis History           │
+└─────────────┬──────────────┘
+              │
+              ▼
+┌────────────────────────────┐
+│       FastAPI AI Engine    │
+│                            │
+│ URL / Phishing Detection   │
+│ Text / SMS Classification  │
+│ Image Analysis             │
+│ Deepfake Detection         │
+│ Video Analysis             │
+└────────────────────────────┘
+```
+
+### Service Responsibilities
+
+| Service | Technology | Responsibility |
+|---|---|---|
+| Frontend | React, Vite, JavaScript | User interface and scan result presentation |
+| Main Backend | Java, Spring Boot, Maven | Authentication, API handling, validation, orchestration, and history |
+| AI Engine | Python, FastAPI | AI/ML inference and detection pipelines |
+| Infrastructure | Docker, Docker Compose | Containerized service setup |
+
+## 🧰 Tech Stack
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- CSS
+
+### Backend
+- Java
+- Spring Boot
+- Spring Security
+- Maven
+- REST APIs
+
+### AI / Machine Learning
+- Python
+- FastAPI
+- scikit-learn
+- Machine Learning classification models
+- Model evaluation and testing pipelines
+
+### DevOps & Testing
+- Docker
+- Docker Compose
+- Git & GitHub
+- JUnit
+- pytest
+
+## 📂 Project Structure
+
+```text
+SentinelAI/
+├── frontend/                    # React + Vite frontend
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+│
+├── main-backend/                 # Java Spring Boot backend
+│   ├── src/
+│   ├── pom.xml
+│   ├── mvnw
+│   └── Dockerfile
+│
+├── ai-engine/                    # FastAPI AI inference service
+│   ├── models/
+│   ├── deepfake/
+│   ├── tests/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── SentinelAI_Model_Evaluation/   # Model reports and evaluation results
+│   ├── graphs/
+│   ├── individual_models/
+│   ├── testing/
+│   └── scripts/
+│
+├── docs/
+│   └── API.md
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+## ⚙️ Running Locally
+
+### Prerequisites
+
+- Git
+- Docker and Docker Compose *(for containerized execution)*
+- Python
+- Java
+- Node.js and npm *(for manual frontend execution)*
+
+### Option 1: Docker Compose
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sivadev022/SentinelAI.git
+cd SentinelAI
+```
+
+Configure environment variables using the provided example:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and configure values for your local environment.
+
+Build and start the services:
+
+```bash
+docker compose up --build
+```
+
+To stop the services:
+
+```bash
+docker compose down
+```
+
+### Option 2: Run Services Individually
+
+#### 1️⃣ AI Engine — FastAPI
+
+```bash
+cd ai-engine
+
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the AI engine:
+
+```bash
+uvicorn main:app --reload --port 8000
+```
+
+#### 2️⃣ Main Backend — Spring Boot
+
+Open another terminal:
+
+```bash
+cd main-backend
+```
+
+Run the backend using Maven Wrapper:
+
+```bash
+./mvnw spring-boot:run
+```
+
+#### 3️⃣ Frontend — React + Vite
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## 🧪 Testing
+
+### AI Engine
+
+From the `ai-engine/` directory:
+
+```bash
+pytest
+```
+
+### Spring Boot Backend
+
+From the `main-backend/` directory:
+
+```bash
+./mvnw test
+```
+
+## 📊 Model Evaluation
+
+SentinelAI includes model evaluation and testing artifacts in:
+
+```text
+SentinelAI_Model_Evaluation/
+```
+
+This directory contains:
+
+- Model comparison reports
+- Classification metrics
+- Accuracy, precision, recall, and F1-score comparisons
+- Confusion matrices
+- Inference-time comparisons
+- Functional testing results
+- Individual model evaluation reports
+
+Explore the evaluation reports to understand the performance and limitations of the implemented models.
+
+## 📖 API Documentation
+
+API documentation is available in:
+
+```text
+docs/API.md
+```
+
+## 🔒 Security & Limitations
+
+SentinelAI is an AI-assisted security analysis platform.
+
+Detection results are predictions and may contain false positives or false negatives. A flagged URL, message, image, or video should not automatically be considered definitive proof of malicious activity or manipulation.
+
+Do not upload sensitive, confidential, or personally identifiable media unless you understand how it is processed and stored.
+
+## 🗺️ Future Improvements
+
+- Cloud deployment
+- Improved detection models
+- Expanded real-world evaluation datasets
+- Additional end-to-end integration testing
+- Enhanced security monitoring
+- Improved user experience and reporting
+
+## 👨‍💻 Author
+
+**Siva Rama Krishna Medekunda**
+
+GitHub: [@sivadev022](https://github.com/sivadev022)
+
+## ⭐ Support
+
+If you find SentinelAI interesting, consider starring the repository!
+
+[**View SentinelAI on GitHub →**](https://github.com/sivadev022/SentinelAI)
 ```markdown
 # SentinelAI
 
